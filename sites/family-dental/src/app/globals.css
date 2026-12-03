@@ -276,6 +276,10 @@
   text-decoration: none;
 }
 
+.trust-row li > span > span {
+  white-space: nowrap;
+}
+
 .trust-row li strong {
   font-weight: 700;
 }
@@ -795,7 +799,7 @@ textarea[aria-invalid="true"] {
   }
 
   .trust-row {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
   }
 
   .feature-row,

@@ -145,6 +145,23 @@ function TrustIcon({ kind }: { kind: "hours" | "phone" | "pin" }) {
   );
 }
 
+function groupOpenHours(days: HoursContent["days"]) {
+  const groups: { days: string[]; open: string; close: string }[] = [];
+  for (const row of days) {
+    if (!row.day || !row.open || !row.close || row.open === row.close) continue;
+    const last = groups[groups.length - 1];
+    if (last && last.open === row.open && last.close === row.close) last.days.push(row.day);
+    else groups.push({ days: [row.day], open: row.open, close: row.close });
+  }
+  return groups;
+}
+
+function dayRange(days: string[]) {
+  const short = (name: string) => name.slice(0, 3);
+  if (days.length < 2) return short(days[0] ?? "");
+  return `${short(days[0])} to ${short(days[days.length - 1])}`;
+}
+
 export function VisitTrust({
   hours,
   location,
@@ -152,22 +169,21 @@ export function VisitTrust({
   hours: HoursContent | null;
   location: LocationContent | null;
 }) {
-  const openDays = (hours?.days ?? []).filter((row) => row.day && row.open && row.close && row.open !== row.close);
-  const featured = openDays.length > 1 ? [openDays[0], openDays[openDays.length - 1]] : openDays.slice(0, 1);
+  const groups = groupOpenHours(hours?.days ?? []);
   const cityLine = [location?.city, location?.region].filter(Boolean).join(", ");
   const phone = location?.phone ?? "";
   const callable = looksLikePhone(phone);
-  if (featured.length === 0 && !phone && !cityLine) return null;
+  if (groups.length === 0 && !phone && !cityLine) return null;
 
   return (
     <ul className="trust-row">
-      {featured.map((row) => (
-        <li key={row.day}>
+      {groups.map((group) => (
+        <li key={`${dayRange(group.days)}-${group.open}-${group.close}`}>
           <TrustIcon kind="hours" />
           <span>
-            <strong>{row.day}</strong>
+            <strong>{dayRange(group.days)}</strong>
             <span>
-              {row.open} to {row.close}
+              {group.open} to {group.close}
             </span>
           </span>
         </li>
