@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { HoursContent, LocationContent, ServiceItem } from "@/lib/content";
 
 export function HoursTable({ hours }: { hours: HoursContent }) {
@@ -145,10 +146,14 @@ function TrustIcon({ kind }: { kind: "hours" | "phone" | "pin" }) {
   );
 }
 
-function groupOpenHours(days: HoursContent["days"]) {
+function isOpenDay(row: HoursContent["days"][number]) {
+  return Boolean(row.day && row.open && row.close && row.open !== row.close);
+}
+
+export function groupOpenHours(days: HoursContent["days"]) {
   const groups: { days: string[]; open: string; close: string }[] = [];
   for (const row of days) {
-    if (!row.day || !row.open || !row.close || row.open === row.close) continue;
+    if (!isOpenDay(row)) continue;
     const last = groups[groups.length - 1];
     if (last && last.open === row.open && last.close === row.close) last.days.push(row.day);
     else groups.push({ days: [row.day], open: row.open, close: row.close });
@@ -162,6 +167,22 @@ function dayRange(days: string[]) {
   return `${short(days[0])} to ${short(days[days.length - 1])}`;
 }
 
+function openDaySpan(days: HoursContent["days"]) {
+  const runs: string[][] = [];
+  let current: string[] = [];
+  for (const row of days) {
+    if (!isOpenDay(row)) {
+      if (current.length) runs.push(current);
+      current = [];
+      continue;
+    }
+    current.push(row.day);
+  }
+  if (current.length) runs.push(current);
+  if (!runs.length) return "";
+  return `Open ${runs.map((run) => dayRange(run)).join(", ")}`;
+}
+
 export function VisitTrust({
   hours,
   location,
@@ -169,25 +190,25 @@ export function VisitTrust({
   hours: HoursContent | null;
   location: LocationContent | null;
 }) {
-  const groups = groupOpenHours(hours?.days ?? []);
+  const span = openDaySpan(hours?.days ?? []);
   const cityLine = [location?.city, location?.region].filter(Boolean).join(", ");
   const phone = location?.phone ?? "";
   const callable = looksLikePhone(phone);
-  if (groups.length === 0 && !phone && !cityLine) return null;
+  if (!span && !phone && !cityLine) return null;
 
   return (
     <ul className="trust-row">
-      {groups.map((group) => (
-        <li key={`${dayRange(group.days)}-${group.open}-${group.close}`}>
+      {span ? (
+        <li>
           <TrustIcon kind="hours" />
           <span>
-            <strong>{dayRange(group.days)}</strong>
-            <span>
-              {group.open} to {group.close}
-            </span>
+            <strong>{span}</strong>
+            <Link className="trust-more" href="/hours" prefetch={false}>
+              See full hours
+            </Link>
           </span>
         </li>
-      ))}
+      ) : null}
       {phone ? (
         <li>
           <TrustIcon kind="phone" />

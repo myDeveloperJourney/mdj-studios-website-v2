@@ -284,6 +284,11 @@
   font-weight: 700;
 }
 
+.trust-more {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
 .trust-icon {
   width: 1.6rem;
   height: 1.6rem;
@@ -799,7 +804,7 @@ textarea[aria-invalid="true"] {
   }
 
   .trust-row {
-    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .feature-row,
