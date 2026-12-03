@@ -2,7 +2,7 @@
 
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <article className="chat-safe mx-auto grid w-full max-w-reading gap-4 px-4 py-8">
+    <article className="shell section">
       <h1>This page did not load</h1>
       <p>The office content could not be shown. Nothing was invented in its place.</p>
       <p>

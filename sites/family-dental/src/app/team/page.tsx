@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { EmptyContent } from "@/components/EmptyContent";
-import { PageFrame } from "@/components/PageFrame";
+import { PageBody } from "@/components/PageFrame";
 import { RequestLink } from "@/components/RequestLink";
+import { TeamMark } from "@/components/TeamMark";
 import { illustrationSrc, readTeam } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -14,25 +15,46 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   const team = readTeam();
   return (
-    <PageFrame title="Team">
-      {team.ok ? (
-        <ul className="m-0 grid list-none gap-3 p-0">
-          {team.data.map((member, index) => {
-            const avatar = illustrationSrc(member.avatar);
-            return (
-              <li key={`${member.name}-${index}`} className="card grid gap-2">
-                {avatar ? <Image src={avatar} alt="" width={64} height={64} /> : null}
-                {member.name ? <h2 className="text-xl">{member.name}</h2> : null}
-                {member.role ? <p className="font-bold">{member.role}</p> : null}
-                {member.shortBio ? <p>{member.shortBio}</p> : null}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <EmptyContent file="team.md" />
-      )}
-      <RequestLink />
-    </PageFrame>
+    <>
+      <header className="page-banner">
+        <div className="page-banner-media">
+          <Image
+            src="/images/visit-chair.jpg"
+            alt="A person smiling while seated in a dental chair. This photo is not a staff portrait."
+            fill
+            sizes="(max-width: 800px) 100vw, 45vw"
+            className="hero-photo"
+          />
+        </div>
+        <div className="page-banner-copy">
+          <h1>Team</h1>
+          <p>Drawings stand in for portraits. No photograph on this page is a staff member.</p>
+        </div>
+      </header>
+      <PageBody>
+        {team.ok ? (
+          <ul className="team-grid">
+            {team.data.map((member, index) => {
+              const avatar = illustrationSrc(member.avatar);
+              return (
+                <li key={`${member.name}-${index}`} className="team-card">
+                  {avatar ? (
+                    <Image src={avatar} alt="" width={72} height={72} />
+                  ) : (
+                    <TeamMark index={index} />
+                  )}
+                  {member.name ? <h2 className="text-xl">{member.name}</h2> : null}
+                  {member.role ? <p className="font-bold">{member.role}</p> : null}
+                  {member.shortBio ? <p>{member.shortBio}</p> : null}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <EmptyContent file="team.md" />
+        )}
+        <RequestLink />
+      </PageBody>
+    </>
   );
 }

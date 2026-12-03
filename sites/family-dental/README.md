@@ -49,6 +49,8 @@ A missing or empty content file does not crash the build. The affected page show
 
 The appointment form keeps the thank-you on screen only. It does not store, email, or send the submission.
 
+Photographs live in `public/images/`. Credits, authors, and licenses are in `IMAGE-CREDITS.md`. Team marks are drawings. A photograph is never presented as a staff member.
+
 ## Checks
 
 Build first, then run the named checks:

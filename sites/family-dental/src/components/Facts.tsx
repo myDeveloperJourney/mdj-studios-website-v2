@@ -123,7 +123,7 @@ export function ServiceList({
 }) {
   const NameTag = nameTag;
   return (
-    <ul className="m-0 grid list-none gap-3 p-0">
+    <ul className="service-grid">
       {services.map((service, index) => (
         <li key={`${service.name}-${index}`} className="card">
           {service.name ? <NameTag className="mb-1 font-serif text-xl">{service.name}</NameTag> : null}

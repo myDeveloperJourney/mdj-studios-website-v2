@@ -4,37 +4,51 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems, siteChrome } from "@/lib/chrome";
 
-export function SiteHeader() {
+function callablePhone(phone: string): boolean {
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15;
+}
+
+export function SiteHeader({ phone = "" }: { phone?: string }) {
   const pathname = usePathname();
+  const showPhone = phone.length > 0 && callablePhone(phone);
 
   return (
-    <header className="border-b border-line bg-paper">
-      <div className="chat-safe mx-auto flex w-full max-w-reading flex-col gap-3 px-4 py-4">
+    <header className="site-header">
+      <div className="header-bar shell">
         <Link className="brand" href="/" prefetch={false}>
           {siteChrome.name}
         </Link>
         <nav aria-label="Primary">
           <details className="nav-menu">
             <summary>Menu</summary>
-          <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
-            {navItems.map((item) => {
-              const current = item.href === "/" ? pathname === "/" : pathname === item.href;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    prefetch={false}
-                    aria-current={current ? "page" : undefined}
-                    className={current ? "nav-current" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+            <ul>
+              {navItems.map((item) => {
+                const current = item.href === "/" ? pathname === "/" : pathname === item.href;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      className={current ? "nav-link nav-current" : "nav-link"}
+                      href={item.href}
+                      prefetch={false}
+                      aria-current={current ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </details>
         </nav>
+        {showPhone ? (
+          <a className="nav-link" href={`tel:${phone}`}>
+            {phone}
+          </a>
+        ) : null}
+        <Link className="btn btn-light header-request" href="/contact" prefetch={false}>
+          Request an appointment
+        </Link>
       </div>
     </header>
   );
