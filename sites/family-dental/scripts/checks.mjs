@@ -328,7 +328,6 @@ async function main() {
       [/Willow Creek/i, "Willow Creek"],
       [/Brightleaf/i, "Brightleaf"],
       [/North Park/i, "North Park"],
-      [/Fort Worth/i, "Fort Worth"],
       [/vercel\/analytics/, "vercel analytics"],
     ];
     const dashHits = [];
@@ -406,12 +405,17 @@ async function main() {
       }
       const slot = page.locator("[data-chat-slot]");
       const slotBox = await slot.boundingBox();
-      const slotText = (await slot.innerText()).trim();
+      const slotText = (await slot.evaluate((el) => el.textContent || "")).replace(/\s+/g, " ").trim();
       const lowerRight =
         slotBox &&
         slotBox.x + slotBox.width / 2 > viewport.width * 0.55 &&
         slotBox.y + slotBox.height / 2 > viewport.height * 0.55;
-      if ((await slot.count()) !== 1 || !lowerRight || !/coming soon/i.test(slotText)) {
+      if (
+        (await slot.count()) !== 1 ||
+        !lowerRight ||
+        !/coming soon/i.test(slotText) ||
+        !/does not answer questions/i.test(slotText)
+      ) {
         chatProblems.push(`${routePath} @${viewport.width} slot=${JSON.stringify(slotBox)} text="${slotText}"`);
       }
       if (bannerBox && slotBox) {

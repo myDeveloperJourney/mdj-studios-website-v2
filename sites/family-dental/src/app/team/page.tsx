@@ -44,7 +44,7 @@ export default function TeamPage() {
                     <TeamMark index={index} />
                   )}
                   {member.name ? <h2 className="text-xl">{member.name}</h2> : null}
-                  {member.role ? <p className="font-bold">{member.role}</p> : null}
+                  {member.role ? <p className="role-label">{member.role}</p> : null}
                   {member.shortBio ? <p>{member.shortBio}</p> : null}
                 </li>
               );

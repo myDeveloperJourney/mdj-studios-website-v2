@@ -123,9 +123,68 @@ const serviceIconPaths = [
 
 function ServiceIcon({ index }: { index: number }) {
   return (
-    <svg className="service-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={serviceIconPaths[index % serviceIconPaths.length]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    <span className="service-icon-wrap">
+      <svg className="service-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d={serviceIconPaths[index % serviceIconPaths.length]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+function TrustIcon({ kind }: { kind: "hours" | "phone" | "pin" }) {
+  const path =
+    kind === "hours"
+      ? "M12 4.5a7.5 7.5 0 100 15 7.5 7.5 0 000-15zM12 8v4.2l2.6 1.6"
+      : kind === "phone"
+        ? "M8 5.5h2.2l1.1 2.6-1.5 1a11 11 0 005.1 5.1l1-1.5 2.6 1.1V16a1.5 1.5 0 01-1.6 1.5A12.5 12.5 0 016.5 7.1 1.5 1.5 0 018 5.5z"
+        : "M12 19c3.2-3 5-5.3 5-7.6a5 5 0 10-10 0c0 2.3 1.8 4.6 5 7.6z";
+  return (
+    <svg className="trust-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={path} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
+  );
+}
+
+export function VisitTrust({
+  hours,
+  location,
+}: {
+  hours: HoursContent | null;
+  location: LocationContent | null;
+}) {
+  const openDays = (hours?.days ?? []).filter((row) => row.day && row.open && row.close && row.open !== row.close);
+  const featured = openDays.length > 1 ? [openDays[0], openDays[openDays.length - 1]] : openDays.slice(0, 1);
+  const cityLine = [location?.city, location?.region].filter(Boolean).join(", ");
+  const phone = location?.phone ?? "";
+  const callable = looksLikePhone(phone);
+  if (featured.length === 0 && !phone && !cityLine) return null;
+
+  return (
+    <ul className="trust-row">
+      {featured.map((row) => (
+        <li key={row.day}>
+          <TrustIcon kind="hours" />
+          <span>
+            <strong>{row.day}</strong>
+            <span>
+              {row.open} to {row.close}
+            </span>
+          </span>
+        </li>
+      ))}
+      {phone ? (
+        <li>
+          <TrustIcon kind="phone" />
+          {callable ? <a href={`tel:${phone}`}>{phone}</a> : <span>{phone}</span>}
+        </li>
+      ) : null}
+      {cityLine ? (
+        <li>
+          <TrustIcon kind="pin" />
+          <span>{cityLine}</span>
+        </li>
+      ) : null}
+    </ul>
   );
 }
 

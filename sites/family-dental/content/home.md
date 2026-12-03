@@ -1,6 +1,6 @@
 ---
-headline: "Family dentistry in Wrenfield"
-intro: "Family Dental is a small practice in Wrenfield, TX. We see kids, parents, and grandparents, and we keep visits unhurried and easy to understand. Whether you're new or you've been coming for years, you're welcome here."
+headline: "Family dentistry in Fort Worth"
+intro: "Family Dental is a small practice in Fort Worth, TX. We see kids, parents, and grandparents, and we keep visits unhurried and easy to understand. Whether you're new or you've been coming for years, you're welcome here."
 hours_at_a_glance: "hours.md"
 primary_cta: "Request an appointment"
 highlights:

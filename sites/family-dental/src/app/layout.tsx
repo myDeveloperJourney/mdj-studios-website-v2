@@ -34,12 +34,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <DemoBanner />
-        <SiteHeader phone={phone} requestLabel={requestLabel} />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter />
+        <div className="page-scroll">
+          <DemoBanner />
+          <SiteHeader phone={phone} requestLabel={requestLabel} />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
+        <div className="chat-safe" />
         <ChatSlot />
       </body>
     </html>

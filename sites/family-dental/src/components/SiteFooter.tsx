@@ -7,6 +7,10 @@ function looksLikePhone(value: string): boolean {
   return digits.length >= 7 && digits.length <= 15;
 }
 
+function looksLikeEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
 export function SiteFooter() {
   const hours = readHours();
   const location = readLocation();
@@ -15,6 +19,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div className="footer-note">
+          <p className="footer-brand">{siteChrome.name}</p>
           <p data-footer-fiction="true">{siteChrome.footerFiction}</p>
           <p data-footer-credit="true">{siteChrome.footerCredit}</p>
         </div>
@@ -50,6 +55,13 @@ export function SiteFooter() {
                   <a href={`tel:${location.data.phone}`}>{location.data.phone}</a>
                 ) : (
                   <span>{location.data.phone}</span>
+                )
+              ) : null}
+              {location.data.email ? (
+                looksLikeEmail(location.data.email) ? (
+                  <a href={`mailto:${location.data.email}`}>{location.data.email}</a>
+                ) : (
+                  <span>{location.data.email}</span>
                 )
               ) : null}
             </address>

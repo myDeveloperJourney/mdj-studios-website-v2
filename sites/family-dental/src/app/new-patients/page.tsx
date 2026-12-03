@@ -19,7 +19,7 @@ export default function NewPatientsPage() {
           {content.data.steps.length > 0 ? (
             <section className="grid gap-3">
               <h2>What to expect</h2>
-              <ol className="m-0 grid list-decimal gap-2 pl-5">
+              <ol className="step-list">
                 {content.data.steps.map((step, index) => (
                   <li key={`${step}-${index}`}>{step}</li>
                 ))}
@@ -29,7 +29,7 @@ export default function NewPatientsPage() {
           {content.data.whatToBring.length > 0 ? (
             <section className="grid gap-3">
               <h2>What to bring</h2>
-              <ul className="m-0 grid list-disc gap-2 pl-5">
+              <ul className="bring-list">
                 {content.data.whatToBring.map((item, index) => (
                   <li key={`${item}-${index}`}>{item}</li>
                 ))}

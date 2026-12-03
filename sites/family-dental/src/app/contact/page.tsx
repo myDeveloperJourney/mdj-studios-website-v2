@@ -36,7 +36,7 @@ export default function ContactPage() {
             />
           </div>
         </div>
-        <section className="grid gap-3" aria-labelledby="request-heading">
+        <section className="request-panel" aria-labelledby="request-heading">
           <h2 id="request-heading">Appointment request</h2>
           <AppointmentForm />
         </section>
