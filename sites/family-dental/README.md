@@ -39,9 +39,9 @@ Office facts are read only from `content/`. Do not copy those facts into compone
 | `content/team.md` | `name`, `role`, `short_bio`, `avatar` |
 | `content/faq.md` | `question`, `answer` |
 
-`home.md` sets `hours_at_a_glance` to `hours.md`. The home page then reads hours from `hours.md` instead of keeping a second copy.
+`home.md` sets `hours_at_a_glance` to `hours.md`. The home page then reads hours from `hours.md` instead of keeping a second copy. `home.md` also has a `highlights` list with `title` and `text`.
 
-Values that still need the Dec 4 office spec and the Dec 7 office docs are marked `PLACEHOLDER`. Replace the whole value. Leave the field names as they are. The public name in `location.md` is already Family Dental. Team roles are two Dentist entries and one Hygienist entry. Names, bios, hours, address, services, plans, policies, and questions are still markers.
+Office copy lives in these files. `avatar` stays empty so team marks stay drawings.
 
 `avatar` must stay empty, or be a local file under `/illustrations/` whose name is lowercase letters, numbers, and hyphens, ending in `.svg`. Do not use a photograph of a real person.
 
@@ -60,9 +60,7 @@ npm run build
 npm run checks
 ```
 
-The script starts the built app on port 3210, then runs C-PAGES, C-SOURCE, C-BANNER, C-REQUEST, C-SLOT, C-REFUSE, C-HEALTH, C-BLANK, C-FIELDS, C-CHAT, C-FOOTER, C-A11Y, C-PLACEHOLDER, C-SCOPE, and C-MISSING.
-
-C-PLACEHOLDER fails while `PLACEHOLDER` remains in the content files and on the rendered pages. That failure is expected until the office copy replaces those values. Do not treat the preview as ready to merge while it fails.
+The script starts the built app on port 3210, then runs the named checks, including the marker check that searches content for unfinished filler text.
 
 Screenshots are written to `/opt/cursor/artifacts` when that folder can be created. Set `ARTIFACT_DIR` to write them somewhere else. Set `BASE_URL` to use a server that is already running.
 

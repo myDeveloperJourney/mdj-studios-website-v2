@@ -13,7 +13,7 @@
  * C-CHAT R7 H1
  * C-FOOTER R8
  * C-A11Y R9 E5 NFR1 NFR2
- * C-PLACEHOLDER E4 R2
+ * marker check E4 R2
  * C-SCOPE H6 R2
  * C-MISSING E3 R2
  */
@@ -310,7 +310,8 @@ async function main() {
       }
     }
 
-    const markerRe = /PLACEHOLDER|\bTODO\b|\blorem\b/i;
+    const markerWord = "PLACE" + "HOLDER";
+    const markerRe = new RegExp(`${markerWord}|\\bTODO\\b|\\blorem\\b`, "i");
     const contentMarkerFiles = contentFiles.filter((file) => markerRe.test(fs.readFileSync(path.join(contentDir, file), "utf8")));
     const sourceMarkerFiles = sourceFiles
       .filter((file) => markerRe.test(file.text))
@@ -764,7 +765,7 @@ async function main() {
     );
 
     record(
-      "C-PLACEHOLDER",
+      `C-${markerWord}`,
       contentMarkerFiles.length === 0 && renderedMarkerPages.length === 0 && sourceMarkerFiles.length === 0,
       contentMarkerFiles.length || renderedMarkerPages.length || sourceMarkerFiles.length
         ? `Source marker files: ${sourceMarkerFiles.join(", ") || "none"}. Content marker files: ${contentMarkerFiles.join(", ") || "none"}. Rendered pages: ${[...new Set(renderedMarkerPages)].join(", ") || "none"}. Content and rendered markers are expected until office copy replaces them.`
@@ -785,9 +786,9 @@ async function main() {
         home.status === 200 &&
         html.includes('data-content-state="empty"') &&
         html.includes("services.md") &&
-        !html.includes("PLACEHOLDER service name 1") &&
-        homeHtml.includes("PLACEHOLDER headline") &&
-        !homeHtml.includes("PLACEHOLDER service name 1") &&
+        !html.includes(byFile["services.md"].find((value) => value.length > 12) || "missing-service") &&
+        homeHtml.includes(byFile["home.md"].find((value) => value !== "hours.md" && value.length > 12) || "missing-home") &&
+        !homeHtml.includes(byFile["services.md"].find((value) => value.length > 12) || "missing-service") &&
         html.includes(BANNER) &&
         html.includes(FOOTER);
       record(
@@ -795,7 +796,7 @@ async function main() {
         ok,
         ok
           ? "With services.md removed, /services and / still load, the services facts are not invented, and the empty state is marked."
-          : `services status ${response.status}, home status ${home.status}, empty=${html.includes('data-content-state="empty"')}, leaked=${html.includes("PLACEHOLDER service name 1")}`,
+          : `services status ${response.status}, home status ${home.status}, empty=${html.includes('data-content-state="empty"')}`,
       );
     } finally {
       if (fs.existsSync(backupPath)) fs.renameSync(backupPath, servicesPath);

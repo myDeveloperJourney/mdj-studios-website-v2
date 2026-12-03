@@ -19,8 +19,8 @@ export default function TeamPage() {
       <header className="page-banner">
         <div className="page-banner-media">
           <Image
-            src="/images/visit-chair.jpg"
-            alt="A person smiling while seated in a dental chair. This photo is not a staff portrait."
+            src="/images/treatment-room.jpg"
+            alt="A bright treatment room with a dental chair and a window. This photo is not a staff portrait."
             fill
             sizes="(max-width: 800px) 100vw, 45vw"
             className="hero-photo"

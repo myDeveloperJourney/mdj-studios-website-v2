@@ -9,7 +9,7 @@ function callablePhone(phone: string): boolean {
   return digits.length >= 7 && digits.length <= 15;
 }
 
-export function SiteHeader({ phone = "" }: { phone?: string }) {
+export function SiteHeader({ phone = "", requestLabel = "Send a request" }: { phone?: string; requestLabel?: string }) {
   const pathname = usePathname();
   const showPhone = phone.length > 0 && callablePhone(phone);
 
@@ -47,7 +47,7 @@ export function SiteHeader({ phone = "" }: { phone?: string }) {
           </a>
         ) : null}
         <Link className="btn btn-light header-request" href="/contact" prefetch={false}>
-          Request an appointment
+          {requestLabel}
         </Link>
       </div>
     </header>

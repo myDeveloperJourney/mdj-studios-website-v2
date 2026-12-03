@@ -114,6 +114,21 @@ export function LocationDetails({ location }: { location: LocationContent }) {
   );
 }
 
+const serviceIconPaths = [
+  "M12 3.2l1.4 4.2L17.8 9l-4.4 1.6L12 14.8 10.6 10.6 6.2 9l4.4-1.6L12 3.2z",
+  "M12 3.5l6.2 2.4v5.2c0 3.8-2.6 6.4-6.2 7.8-3.6-1.4-6.2-4-6.2-7.8V5.9L12 3.5z",
+  "M6 5.5h12v11H6zM6 9h12M9 4v3M15 4v3",
+  "M12 18.5c3.4-3.2 5.2-5.6 5.2-8.2a5.2 5.2 0 10-10.4 0c0 2.6 1.8 5 5.2 8.2z",
+];
+
+function ServiceIcon({ index }: { index: number }) {
+  return (
+    <svg className="service-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={serviceIconPaths[index % serviceIconPaths.length]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function ServiceList({
   services,
   nameTag = "h2",
@@ -125,8 +140,9 @@ export function ServiceList({
   return (
     <ul className="service-grid">
       {services.map((service, index) => (
-        <li key={`${service.name}-${index}`} className="card">
-          {service.name ? <NameTag className="mb-1 font-serif text-xl">{service.name}</NameTag> : null}
+        <li key={`${service.name}-${index}`} className="card service-card">
+          <ServiceIcon index={index} />
+          {service.name ? <NameTag className="service-name">{service.name}</NameTag> : null}
           {service.shortDescription ? <p>{service.shortDescription}</p> : null}
         </li>
       ))}

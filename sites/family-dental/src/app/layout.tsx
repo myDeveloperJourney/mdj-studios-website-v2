@@ -4,7 +4,7 @@ import { DemoBanner } from "@/components/DemoBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { siteChrome } from "@/lib/chrome";
-import { readLocation } from "@/lib/content";
+import { readHome, readLocation } from "@/lib/content";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +24,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const location = readLocation();
+  const home = readHome();
   const phone = location.ok ? location.data.phone : "";
+  const requestLabel = home.ok && home.data.primaryCta ? home.data.primaryCta : "Send a request";
 
   return (
     <html lang="en">
@@ -33,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <DemoBanner />
-        <SiteHeader phone={phone} />
+        <SiteHeader phone={phone} requestLabel={requestLabel} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>

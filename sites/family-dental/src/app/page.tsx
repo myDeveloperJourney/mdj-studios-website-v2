@@ -13,21 +13,6 @@ export const metadata: Metadata = {
   title: "Home",
 };
 
-const visitNotes = [
-  {
-    title: "A calm visit",
-    text: "The pages use plain language, so you can read before you decide.",
-  },
-  {
-    title: "For families",
-    text: "Grownups and children can use the same site.",
-  },
-  {
-    title: "A request, not a booking",
-    text: "You can share a preferred time. The office confirms later. Nothing is booked from this form.",
-  },
-];
-
 export default function HomePage() {
   const home = readHome();
   const hours = readHours();
@@ -40,8 +25,8 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-media">
           <Image
-            src="/images/family-orchard.jpg"
-            alt="A parent and two children running through a grassy orchard."
+            src="/images/visit-chair.jpg"
+            alt="A person smiling while seated in a dental chair."
             fill
             priority
             sizes="(max-width: 800px) 100vw, 50vw"
@@ -67,14 +52,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="shell feature-row" aria-label="About this visit">
-        {visitNotes.map((note) => (
-          <article key={note.title} className="feature-card">
-            <h2>{note.title}</h2>
-            <p>{note.text}</p>
-          </article>
-        ))}
-      </section>
+      {home.ok && home.data.highlights.length > 0 ? (
+        <section className="shell feature-row" aria-label="About this visit">
+          {home.data.highlights.map((note, index) => (
+            <article key={`${note.title}-${index}`} className="feature-card">
+              {note.title ? <h2>{note.title}</h2> : null}
+              {note.text ? <p>{note.text}</p> : null}
+            </article>
+          ))}
+        </section>
+      ) : null}
 
       <section className="shell section" aria-labelledby="services-heading">
         <div className="section-head">
@@ -138,8 +125,8 @@ export default function HomePage() {
         <div className="shell section split">
           <div className="frame-media">
             <Image
-              src="/images/visit-chair.jpg"
-              alt="A person smiling while seated in a dental chair."
+              src="/images/treatment-room.jpg"
+              alt="A bright treatment room with a dental chair and a window."
               fill
               sizes="(max-width: 800px) 100vw, 40vw"
               className="hero-photo"
@@ -150,7 +137,7 @@ export default function HomePage() {
             <p>Send a request only. It is not a confirmed appointment.</p>
             <div className="action-row">
               <Link className="btn btn-light" href="/contact" prefetch={false}>
-                Request an appointment
+                {home.ok && home.data.primaryCta ? home.data.primaryCta : "Send a request"}
               </Link>
             </div>
           </div>

@@ -9,11 +9,17 @@ export type ContentResult<T> =
   | { ok: true; data: T }
   | { ok: false; reason: EmptyReason; file: string };
 
+export type HomeHighlight = {
+  title: string;
+  text: string;
+};
+
 export type HomeContent = {
   headline: string;
   intro: string;
   hoursAtAGlance: string;
   primaryCta: string;
+  highlights: HomeHighlight[];
 };
 
 export type HoursDay = {
@@ -119,13 +125,20 @@ function loadData(file: string): ContentResult<Record<string, unknown>> {
 export function readHome(): ContentResult<HomeContent> {
   const loaded = loadData("home.md");
   if (!loaded.ok) return loaded;
+  const highlights = asRecordList(loaded.data.highlights)
+    .map((row) => ({
+      title: asString(row.title),
+      text: asString(row.text),
+    }))
+    .filter((row) => row.title || row.text);
   const data: HomeContent = {
     headline: asString(loaded.data.headline),
     intro: asString(loaded.data.intro),
     hoursAtAGlance: asString(loaded.data.hours_at_a_glance),
     primaryCta: asString(loaded.data.primary_cta),
+    highlights,
   };
-  if (!data.headline && !data.intro && !data.hoursAtAGlance && !data.primaryCta) {
+  if (!data.headline && !data.intro && !data.hoursAtAGlance && !data.primaryCta && highlights.length === 0) {
     return { ok: false, reason: "empty", file: "home.md" };
   }
   return { ok: true, data };
