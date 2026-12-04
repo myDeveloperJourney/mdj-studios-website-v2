@@ -5,11 +5,13 @@ import { ServiceList } from "@/components/Facts";
 import { PageBody } from "@/components/PageFrame";
 import { RequestLink } from "@/components/RequestLink";
 import { readServices } from "@/lib/content";
+import { socialFor } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Services",
+  ...socialFor("/services"),
 };
 
 export default function ServicesPage() {

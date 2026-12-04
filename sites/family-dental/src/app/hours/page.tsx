@@ -4,11 +4,13 @@ import { EmptyContent } from "@/components/EmptyContent";
 import { HoursTable, LocationDetails } from "@/components/Facts";
 import { RequestLink } from "@/components/RequestLink";
 import { readHours, readLocation } from "@/lib/content";
+import { socialFor } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Hours and location",
+  ...socialFor("/hours"),
 };
 
 export default function HoursPage() {

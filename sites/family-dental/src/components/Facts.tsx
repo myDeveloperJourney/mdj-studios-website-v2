@@ -44,7 +44,13 @@ function looksLikeEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export function LocationDetails({ location }: { location: LocationContent }) {
+export function LocationDetails({
+  location,
+  mapHeading = "Map",
+}: {
+  location: LocationContent;
+  mapHeading?: string;
+}) {
   return (
     <div className="grid gap-6">
       <dl className="m-0 grid gap-1">
@@ -104,7 +110,7 @@ export function LocationDetails({ location }: { location: LocationContent }) {
       {location.mapNote ? (
         <section aria-labelledby="map-heading">
           <h3 id="map-heading" className="mb-2 font-serif text-xl">
-            Map
+            {mapHeading}
           </h3>
           <div className="map-frame">
             <p>{location.mapNote}</p>

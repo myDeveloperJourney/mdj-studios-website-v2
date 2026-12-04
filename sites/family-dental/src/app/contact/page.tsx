@@ -4,11 +4,13 @@ import { AppointmentForm } from "@/components/AppointmentForm";
 import { EmptyContent } from "@/components/EmptyContent";
 import { LocationDetails } from "@/components/Facts";
 import { readLocation } from "@/lib/content";
+import { socialFor } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact and appointment request",
+  ...socialFor("/contact"),
 };
 
 export default function ContactPage() {
@@ -24,7 +26,7 @@ export default function ContactPage() {
         <div className="grid gap-6">
           <section className="grid gap-3" aria-labelledby="office-heading">
             <h2 id="office-heading">Office</h2>
-            {location.ok ? <LocationDetails location={location.data} /> : <EmptyContent file="location.md" />}
+            {location.ok ? <LocationDetails location={location.data} mapHeading="How to find us" /> : <EmptyContent file="location.md" />}
           </section>
           <div className="frame-media">
             <Image

@@ -1,3 +1,5 @@
+export const chatSlotEnabled = false;
+
 export const siteChrome = {
   name: "Family Dental",
   banner:

@@ -9,5 +9,5 @@ highlights:
   - title: "The whole family"
     text: "From first cleanings to longtime patients, kids and adults are seen in the same office."
   - title: "We'll confirm your time"
-    text: "Send a short request and the office will call or text to confirm a visit. This form does not book an appointment."
+    text: "Send a short request and the office will call or text to confirm a visit. A request does not book an appointment."
 ---
