@@ -6,12 +6,21 @@ import { HoursTable, ServiceList, VisitTrust } from "@/components/Facts";
 import { RequestLink } from "@/components/RequestLink";
 import { TeamMark } from "@/components/TeamMark";
 import { readHome, readHours, readLocation, readServices, readTeam } from "@/lib/content";
+import { siteChrome } from "@/lib/chrome";
+import { socialFor } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Home",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const home = readHome();
+  const title = home.ok && home.data.headline ? home.data.headline : siteChrome.name;
+  return {
+    title: {
+      absolute: `${title} | ${siteChrome.name}`,
+    },
+    ...socialFor("/"),
+  };
+}
 
 export default function HomePage() {
   const home = readHome();
@@ -59,12 +68,27 @@ export default function HomePage() {
 
       {home.ok && home.data.highlights.length > 0 ? (
         <section className="shell feature-row" aria-label="About this visit">
-          {home.data.highlights.map((note, index) => (
-            <article key={`${note.title}-${index}`} className="feature-card">
-              {note.title ? <h2>{note.title}</h2> : null}
-              {note.text ? <p>{note.text}</p> : null}
-            </article>
-          ))}
+          {home.data.highlights.map((note, index) => {
+            const body = (
+              <>
+                {note.title ? <h2>{note.title}</h2> : null}
+                {note.text ? <p>{note.text}</p> : null}
+              </>
+            );
+            const key = `${note.title}-${index}`;
+            if (note.text?.includes("does not book an appointment")) {
+              return (
+                <Link key={key} className="feature-card" href="/contact" prefetch={false}>
+                  {body}
+                </Link>
+              );
+            }
+            return (
+              <article key={key} className="feature-card">
+                {body}
+              </article>
+            );
+          })}
         </section>
       ) : null}
 

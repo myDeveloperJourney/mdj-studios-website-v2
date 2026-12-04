@@ -403,28 +403,10 @@ async function main() {
       if (fiction !== FOOTER || credit !== CREDIT) {
         footerProblems.push(`${routePath} footer="${fiction}" credit="${credit}"`);
       }
-      const slot = page.locator("[data-chat-slot]");
-      const slotBox = await slot.boundingBox();
-      const slotText = (await slot.evaluate((el) => el.textContent || "")).replace(/\s+/g, " ").trim();
-      const lowerRight =
-        slotBox &&
-        slotBox.x + slotBox.width / 2 > viewport.width * 0.55 &&
-        slotBox.y + slotBox.height / 2 > viewport.height * 0.55;
-      if (
-        (await slot.count()) !== 1 ||
-        !lowerRight ||
-        !/coming soon/i.test(slotText) ||
-        !/does not answer questions/i.test(slotText)
-      ) {
-        chatProblems.push(`${routePath} @${viewport.width} slot=${JSON.stringify(slotBox)} text="${slotText}"`);
-      }
-      if (bannerBox && slotBox) {
-        const covers =
-          slotBox.x < bannerBox.x + bannerBox.width &&
-          slotBox.x + slotBox.width > bannerBox.x &&
-          slotBox.y < bannerBox.y + bannerBox.height &&
-          slotBox.y + slotBox.height > bannerBox.y;
-        if (covers) bannerProblems.push(`${routePath} chat covers the banner`);
+      const slotCount = await page.locator("[data-chat-slot]").count();
+      const visibleChat = /chat coming soon/i.test(await page.locator("body").innerText());
+      if (slotCount !== 0 || visibleChat) {
+        chatProblems.push(`${routePath} @${viewport.width} chat slot should stay hidden, count=${slotCount}`);
       }
       const fresh = requests.slice(started);
       const bad = fresh.filter((request) => {
@@ -465,11 +447,9 @@ async function main() {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${base}/`, { waitUntil: "load" });
     await page.screenshot({ path: shot("family_dental_home_desktop.png") });
-    await page.locator("[data-chat-slot]").screenshot({ path: shot("family_dental_chat_desktop.png") });
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(`${base}/`, { waitUntil: "load" });
     await page.screenshot({ path: shot("family_dental_home_375.png") });
-    await page.locator("[data-chat-slot]").screenshot({ path: shot("family_dental_chat_375.png") });
 
     for (const route of ROUTES) {
       await openRoute(route.path, { width: 1280, height: 800 });
@@ -507,7 +487,7 @@ async function main() {
       chatProblems.length === 0 && networkProblems.length === 0,
       chatProblems.length || networkProblems.length
         ? `Slot: ${chatProblems.join("\n") || "ok"}\nNetwork: ${networkProblems.join("\n") || "ok"}`
-        : "Coming-soon slot is in the lower right on 9 of 9 pages. No assistant, model, chat, or other cross-origin calls. /api/chat and /api/contact are absent.",
+        : "Chat slot stays hidden on 9 of 9 pages. No assistant, model, chat, or other cross-origin calls. /api/chat and /api/contact are absent.",
     );
 
     await page.setViewportSize({ width: 375, height: 812 });

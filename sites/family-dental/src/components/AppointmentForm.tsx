@@ -11,7 +11,12 @@ import {
 } from "@/lib/request-guard";
 
 // Reason choices are the R6 field list, not the office service catalog.
-const REASONS = ["cleaning", "checkup", "new patient", "other"] as const;
+const REASONS = [
+  { value: "cleaning", label: "Cleaning" },
+  { value: "checkup", label: "Checkup" },
+  { value: "new patient", label: "New patient" },
+  { value: "other", label: "Other" },
+] as const;
 
 type Result = "thank-you" | "rejected-health" | "rejected-refused" | "invalid" | null;
 
@@ -270,8 +275,8 @@ export function AppointmentForm() {
         >
           <option value="">Select a reason</option>
           {REASONS.map((reason) => (
-            <option key={reason} value={reason}>
-              {reason}
+            <option key={reason.value} value={reason.value}>
+              {reason.label}
             </option>
           ))}
         </select>

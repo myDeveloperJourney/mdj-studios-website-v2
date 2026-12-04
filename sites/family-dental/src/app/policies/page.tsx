@@ -3,11 +3,13 @@ import { EmptyContent } from "@/components/EmptyContent";
 import { PageFrame } from "@/components/PageFrame";
 import { RequestLink } from "@/components/RequestLink";
 import { readPolicies } from "@/lib/content";
+import { socialFor } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Policies",
+  ...socialFor("/policies"),
 };
 
 export default function PoliciesPage() {

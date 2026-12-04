@@ -4,11 +4,13 @@ import { PageFrame } from "@/components/PageFrame";
 import { RequestLink } from "@/components/RequestLink";
 import { siteChrome } from "@/lib/chrome";
 import { readInsurance } from "@/lib/content";
+import { socialFor } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Insurance",
+  ...socialFor("/insurance"),
 };
 
 export default function InsurancePage() {

@@ -5,11 +5,13 @@ import { PageBody } from "@/components/PageFrame";
 import { RequestLink } from "@/components/RequestLink";
 import { TeamMark } from "@/components/TeamMark";
 import { illustrationSrc, readTeam } from "@/lib/content";
+import { socialFor } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Team",
+  ...socialFor("/team"),
 };
 
 export default function TeamPage() {

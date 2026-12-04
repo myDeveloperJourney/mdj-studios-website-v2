@@ -228,6 +228,16 @@
   box-shadow: 0 10px 24px rgba(20, 53, 46, 0.05);
 }
 
+a.feature-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.feature-card:hover {
+  color: inherit;
+}
+
 .feature-card h2,
 .team-card h2,
 .team-card h3 {

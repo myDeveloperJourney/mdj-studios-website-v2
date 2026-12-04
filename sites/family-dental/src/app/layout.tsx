@@ -3,22 +3,29 @@ import { ChatSlot } from "@/components/ChatSlot";
 import { DemoBanner } from "@/components/DemoBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { siteChrome } from "@/lib/chrome";
+import { chatSlotEnabled, siteChrome } from "@/lib/chrome";
 import { readHome, readLocation } from "@/lib/content";
+import { siteOrigin, socialFor } from "@/lib/social";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
   title: {
     default: siteChrome.name,
     template: `%s | ${siteChrome.name}`,
   },
   description:
     "Fictional demo of a dental office website by MDJ Studios. Not a real dental office.",
+  ...socialFor("/"),
   robots: {
     index: false,
     follow: false,
+  },
+  icons: {
+    icon: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
 
@@ -42,8 +49,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <SiteFooter />
         </div>
-        <div className="chat-safe" />
-        <ChatSlot />
+        {chatSlotEnabled ? (
+          <>
+            <div className="chat-safe" />
+            <ChatSlot />
+          </>
+        ) : null}
       </body>
     </html>
   );
